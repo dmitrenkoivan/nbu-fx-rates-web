@@ -4,7 +4,9 @@
 
 Lightweight, zero-dependency **HTML + JavaScript** viewer and Node.js script that fetches the **latest official UAH exchange rates** live from the **National Bank of Ukraine (`bank.gov.ua`)**—no backend or local database required.
 
-- [`index.html`](./index.html) — Open in any browser (or host on GitHub Pages) to view, search, and filter live NBU rates.
+**Live Demo:** [https://dmitrenkoivan.github.io/nbu-fx-rates-web/](https://dmitrenkoivan.github.io/nbu-fx-rates-web/)
+
+- [`index.html`](./index.html) — Open in any browser (or use the live GitHub Pages demo above) to view, search, and filter live NBU rates.
 - [`nbu_rates.js`](./nbu_rates.js) — Minimal Node.js 18+ script (`node nbu_rates.js USD EUR PLN` or `node nbu_rates.js --all`).
 
 ### Notes
@@ -17,7 +19,9 @@ Lightweight, zero-dependency **HTML + JavaScript** viewer and Node.js script tha
 
 Легкий **HTML + JavaScript** переглядач та скрипт для Node.js без сторонніх бібліотек, який завантажує **поточний (останній) офіційний курс гривні** напряму з **API НБУ (`bank.gov.ua`)** — без бекенду та локальної бази даних.
 
-- [`index.html`](./index.html) — Відкрийте у будь-якому браузері (або через GitHub Pages) для перегляду та пошуку курсів НБУ.
+**Онлайн-демо:** [https://dmitrenkoivan.github.io/nbu-fx-rates-web/](https://dmitrenkoivan.github.io/nbu-fx-rates-web/)
+
+- [`index.html`](./index.html) — Відкрийте у будь-якому браузері (або скористайтеся онлайн-версією на GitHub Pages вище) для перегляду та пошуку курсів НБУ.
 - [`nbu_rates.js`](./nbu_rates.js) — Мінімальний скрипт для Node.js 18+ (`node nbu_rates.js USD EUR PLN` або `node nbu_rates.js --all`).
 
 ### Примітки
