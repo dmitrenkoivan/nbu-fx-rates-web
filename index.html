@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NBU Official Exchange Rates / Офіційний курс НБУ</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #0f172a; }
+    h1 { font-size: 1.35rem; margin-bottom: 0.25rem; }
+    .sub { color: #475569; font-size: 0.9rem; margin-bottom: 1rem; }
+    .bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    input { flex: 1; min-width: 220px; padding: 0.5rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 6px; }
+    button { padding: 0.5rem 0.9rem; background: #0f172a; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <h1>NBU Official Exchange Rates / Офіційний курс НБУ (bank.gov.ua)</h1>
+  <div id="status" class="sub">Loading latest rates... / Завантаження актуального курсу...</div>
+
+  <div class="bar">
+    <input id="filter" placeholder="Filter by code or name (e.g. USD, EUR, PLN)..." oninput="render()" />
+    <button onclick="loadRates(false)">Major / Основні</button>
+    <button onclick="loadRates(true)">All / Усі</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Code</th><th>R030</th><th>Currency / Валюта</th><th style="text-align:right">Rate (UAH)</th><th>Date</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    const API = "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json";
+    const MAJOR = new Set(["USD", "EUR", "PLN", "GBP", "CHF", "CAD", "JPY", "CZK", "HUF"]);
+    let allRates = [];
+    let showAll = false;
+
+    function render() {
+      const q = document.getElementById("filter").value.trim().toUpperCase();
+      const list = allRates.filter(r =>
+        (showAll || q || MAJOR.has(r.cc)) &&
+        (!q || r.cc.includes(q) || String(r.r030).includes(q) || r.txt.toUpperCase().includes(q))
+      );
+      document.getElementById("rows").innerHTML = list.map(r =>
+        `<tr><td><b>${r.cc}</b></td><td>${r.r030}</td><td>${r.txt}</td><td class="num">${Number(r.rate).toFixed(4)}</td><td>${r.exchangedate}</td></tr>`
+      ).join("");
+    }
+
+    async function loadRates(allFlag) {
+      showAll = allFlag;
+      if (allRates.length) return render();
+      try {
+        const res = await fetch(API);
+        allRates = await res.json();
+        const date = allRates[0]?.exchangedate || "-";
+        document.getElementById("status").textContent =
+          `Source: bank.gov.ua | Date / Дата: ${date} | Loaded ${allRates.length} currencies`;
+        render();
+      } catch (err) {
+        document.getElementById("status").textContent = `Error / Помилка: ${err.message}`;
+      }
+    }
+
+    loadRates(false);
+  </script>
+</body>
+</html>
