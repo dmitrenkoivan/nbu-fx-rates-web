@@ -62,5 +62,6 @@ Lightweight, zero-dependency **HTML + JavaScript** viewer and Node.js script tha
 ## Related Projects
 
 - [nbu-fx-rates](https://github.com/dmitrenkoivan/nbu-fx-rates) — Python CLI & CSV/JSON exporter for NBU official exchange rates
+- [nbu-fx-rates-php](https://github.com/dmitrenkoivan/nbu-fx-rates-php) — PHP (5.0 – 8.4) CLI & Web importer for NBU official exchange rates
 - [ua-bank-lookup](https://github.com/dmitrenkoivan/ua-bank-lookup) — Live Ukrainian bank lookup via NBU (`bank.gov.ua`)
 - [iban-bank-lookup](https://github.com/dmitrenkoivan/iban-bank-lookup) — Multi-country live IBAN bank lookup (OpenIBAN + NBU)
